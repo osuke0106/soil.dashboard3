@@ -24,6 +24,15 @@
         data.forEach(soil => {
           // 星の生成関数
           const stars = (n) => '★'.repeat(n) + '☆'.repeat(5-n);
+
+          let markerColor;
+          if (soil.soil_id === 'CHC-OTA-03') {
+            markerColor = '#ffaa00'; // 03はオレンジ色
+          } else if (soil.soil_id === 'CHC-OTA-04') {
+            markerColor = '#ffff00'; // 04は黄色
+          } else {
+            markerColor = '#cccccc'; // それ以外の場合の予備（グレー）
+          }
           
           const popupContent = `
             <strong>${soil.name}</strong><br>
@@ -39,7 +48,7 @@
             radius: 10,           // 半径（メートル）。ここを調整すると地図上での大きさが変わります
             color: '#333',         // 縁取りの色（黒）
             weight: 1.5,             // 縁取りの太さ
-            fillColor: '#ffaa00',  // 中の色（オレンジ系）
+            fillColor: markerColor,  // 中の色（オレンジ系）
             fillOpacity: 1.0       // 透明度
             })
             .addTo(map)
@@ -48,4 +57,5 @@
       });
   </script>
 </body>
+
 </html>
